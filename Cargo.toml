@@ -43,3 +43,7 @@ path = "src/bin/mars_task.rs"
 
 [profile.release]
 opt-level = 2
+
+[[bin]]
+name = "dyadic-split"
+path = "src/bin/dyadic_split.rs"
