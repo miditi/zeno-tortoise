@@ -51,3 +51,7 @@ path = "src/bin/dyadic_split.rs"
 [[bin]]
 name = "lattice-spot"
 path = "src/bin/lattice_spot.rs"
+
+[[bin]]
+name = "branch-sieve"
+path = "src/bin/branch_sieve.rs"
