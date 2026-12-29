@@ -1,0 +1,45 @@
+[package]
+name = "zeno-tortoise"
+version = "0.2.0"
+edition = "2021"
+build = "build.rs"
+default-run = "o-forge"
+description = "芝诺的龟与 O 模型 · 四语言联合工作台（O-Forge 模型驱动铁砧入口 / Rust 腿 / Zig 眼 / Idris 壳 / Haskell 神经）"
+# 关键：项目不在 git 仓库里时，Cargo 计算 build.rs 指纹会递归枚举包目录所有文件。
+# 不排除 tools/（4.18GB 四语言工具链、十几万小文件）会让 cargo build 卡在目录遍历上像死锁一样！
+exclude = [
+    "tools/**",
+    "build/**",
+    "target/**",
+    "target*/**",
+    "docs/**",
+    "logs/**",
+    "*.ps1",
+    "*.md",
+    "*.zip",
+    "idris/**",
+    "haskell/**",
+]
+
+[[bin]]
+name = "zeno-tortoise"
+path = "src/main.rs"
+
+[[bin]]
+name = "omodel"
+path = "src/bin/omodel.rs"
+
+[[bin]]
+name = "o-forge"
+path = "src/bin/o-forge.rs"
+
+[[bin]]
+name = "svg-probe"
+path = "src/bin/svg_probe.rs"
+
+[[bin]]
+name = "mars-task"
+path = "src/bin/mars_task.rs"
+
+[profile.release]
+opt-level = 2

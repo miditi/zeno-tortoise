@@ -1,0 +1,27 @@
+# 运行期与工具链不入库（tools 5.7 GB / target / dist / bench 日志洪流）
+tools/
+target/
+target*/
+build/
+dist/
+bench/
+os/
+hand/
+
+# 二进制中间物
+*.dll
+*.lib
+*.obj
+*.pdb
+*.zip
+*.exe.bak
+
+# 运行期账本碎片
+*.oledger
+!mars-task/*.ledger
+
+# 系统与编辑器
+Thumbs.db
+.DS_Store
+.vs/
+.idea/
