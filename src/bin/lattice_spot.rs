@@ -187,9 +187,31 @@ fn main() {
             c6_head.push_str(&format!("s{}:x0≡{} ", s, x0));
         }
     }
+    // C6 推论核对：x0 = (4^j − 1)/3 使 3·x0+1 = 4^j = 2^(2j)，标准步数恰好 2j+1
+    let mut c6j_eq: u64 = 0;
+    let mut c6j_ok: u64 = 0;
+    for j in 1..=30u32 {
+        let q: u128 = 1u128 << (2 * j);
+        let x: u128 = (q - 1) / 3;
+        if 3 * x + 1 == q && q - 1 == 3 * x {
+            c6j_eq += 1;
+        }
+        if j >= 2 && j <= 12 {
+            let mut y = x;
+            let mut st: u64 = 0;
+            while y != 1 {
+                if y % 2 == 1 { y = 3 * y + 1; } else { y /= 2; }
+                st += 1;
+                if st > 200 { break; }
+            }
+            if st == 2 * (j as u64) + 1 {
+                c6j_ok += 1;
+            }
+        }
+    }
     o.line(format!(
-        "C6 ∃x0: 3·x0+1 ≡ 0 (mod 2^s) 对 s=1..40 有解，违例={}（{}）→ 每个 2^s 格都有整整一个剩余类「一步落格」",
-        c6_viol, c6_head.trim()
+        "C6 ∃x0: 3·x0+1 ≡ 0 (mod 2^s) 对 s=1..40 有解，违例={}（{}）→ 每个 2^s 格都有整整一个剩余类「一步落格」；推论 x0=(4^j−1)/3：j=1..30 等式 3x0+1=4^j 成立 {}/30，j=2..12 实走标准步数=2j+1 成立 {}/11（j=1 即 1 本身，0 步，退化不入核）",
+        c6_viol, c6_head.trim(), c6j_eq, c6j_ok
     ));
 
     // C7：3 是单位，逆元存在
