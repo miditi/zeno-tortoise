@@ -31,7 +31,7 @@ const AREA_DM2: i64 = CELL_DM2 * CELLS as i64;
 
 const L_STEPS: i64 = 4; // L = 2^N，N = 2
 
-// 验收组合判据（三项同时满足，缺一不算完成）
+// 验收组合判据（四项同时满足，缺一不算完成；3 小回头 + 1 大回头 = 4，不压成 3）
 const THR_MEAN: i64 = 180; // 面积加权均值 ≤ 180‰
 const THR_P95: i64 = 380; // P95 ≤ 380‰（防少数重污染格被均值掩盖）
 const THR_OVER: i64 = 450; // 单格超限门 450‰
@@ -255,25 +255,78 @@ struct BlockReport {
     ok_mean: bool,
     ok_p95: bool,
     ok_over: bool,
+    /// 第四项：大回头对账——块末结论必须能从 S0/S4 逐格快照独立复算出来，
+    /// 复算的 mean/p95/超限格数与运行值逐项相等，且 Δ块 方向与均值移动方向一致。
+    /// 相等=归还现实；不等=账没平，本块不许判完成。
+    ok_note: bool,
+    /// 块末逐格向量的 FNV-1a 64 见证哈希（外部可拿它复算同一块）
+    vec_fnv: u64,
+}
+
+/// 独立复算通道：不用 Yard 的方法，纯逐格循环重算四个量。
+/// 存在的意义就是"第二只手算一遍"，与运行期累计值对账。
+fn recompute_from_cells(cells: &[i64; CELLS]) -> (i64, i64, i64, i64) {
+    let mut s: i64 = 0;
+    for i in 0..CELLS {
+        s += cells[i] * CELL_DM2;
+    }
+    let mean = s / AREA_DM2;
+
+    let mut sorted = [0i64; CELLS];
+    for i in 0..CELLS {
+        sorted[i] = cells[i];
+    }
+    sorted.sort_unstable();
+    let k = ((CELLS as i64 * 95 + 99) / 100) as usize;
+    let p95 = sorted[if k == 0 { 0 } else { k - 1 }];
+
+    let mut over_cells: i64 = 0;
+    for i in 0..CELLS {
+        if cells[i] > THR_OVER {
+            over_cells += 1;
+        }
+    }
+    let over_permille = over_cells * 1000 / CELLS as i64;
+    (mean, p95, over_cells, over_permille)
+}
+
+fn vec_fnv(cells: &[i64; CELLS]) -> u64 {
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    for i in 0..CELLS {
+        hash_step(&mut h, &cells[i].to_string());
+        hash_step(&mut h, ",");
+    }
+    h
 }
 
 fn judge(y: &Yard, s0_mean: i64) -> BlockReport {
     let mean = y.mean_weighted();
+    let p95 = y.p95();
     let (over_cells, over_permille) = y.over_area();
+    let delta = delta_permille(s0_mean, mean);
+
+    // 第四项：第二只手独立复算 + 方向一致
+    let (r_mean, r_p95, r_over_cells, r_over_permille) = recompute_from_cells(&y.dust);
+    let agree = r_mean == mean && r_p95 == p95 && r_over_cells == over_cells && r_over_permille == over_permille;
+    let dir_ok = (delta > 0 && mean < s0_mean) || (delta == 0 && mean == s0_mean) || (delta < 0 && mean > s0_mean);
+
     BlockReport {
-        delta: delta_permille(s0_mean, mean),
+        delta,
         mean,
-        p95: y.p95(),
+        p95,
         over_cells,
         over_permille,
         ok_mean: mean <= THR_MEAN,
-        ok_p95: y.p95() <= THR_P95,
+        ok_p95: p95 <= THR_P95,
         ok_over: over_permille <= CAP_OVER_AREA,
+        ok_note: agree && dir_ok,
+        vec_fnv: vec_fnv(&y.dust),
     }
 }
 
+/// 四项同时满足，缺一不算完成：三轴阈值 + 大回头对账
 fn accepted(r: &BlockReport) -> bool {
-    r.ok_mean && r.ok_p95 && r.ok_over
+    r.ok_mean && r.ok_p95 && r.ok_over && r.ok_note
 }
 
 fn band(d: i64) -> &'static str {
@@ -286,7 +339,7 @@ fn band(d: i64) -> &'static str {
     }
 }
 
-/// 块内 4 步的动作序列：由上一块大回头的三项判据定，不是随机
+/// 块内 4 步的动作序列：由上一块大回头的四项判据定，不是随机
 fn plan_for(r: Option<&BlockReport>, blocks: i64) -> [Action; 4] {
     match r {
         None => [Action::Sweep, Action::Spot, Action::Sweep, Action::Spot],
@@ -474,13 +527,16 @@ fn main() {
                 // 第 4 步：不再出小回头，直接做块末大回头；本步局部差值降为次要
                 let r = judge(&yard, s0_mean);
                 line(&mut out, &mut h, format!(
-                    "  大回头 step{}/{} 动作={} 本步Δ局部={}‰(降为次要，不替代块末) C0={} C1={} Δ块={}‰ 分档={} mean={} p95={} over_cells={} over={}‰ 均值={} P95={} 超限面积={} 能量={}",
+                    "  大回头 step{}/{} 动作={} 本步Δ局部={}‰(降为次要，不替代块末) C0={} C1={} Δ块={}‰ 分档={} mean={} p95={} over_cells={} over={}‰ 均值={} P95={} 超限面积={} 对账={} 见证={:016x} 能量={} 四项={}/4",
                     step, L_STEPS, act.name(), d_small, s0_mean, r.mean, r.delta, band(r.delta),
                     r.mean, r.p95, r.over_cells, r.over_permille,
                     if r.ok_mean { "过" } else { "不过" },
                     if r.ok_p95 { "过" } else { "不过" },
                     if r.ok_over { "过" } else { "不过" },
-                    energy
+                    if r.ok_note { "过" } else { "不过(账未平)" },
+                    r.vec_fnv,
+                    energy,
+                    [r.ok_mean, r.ok_p95, r.ok_over, r.ok_note].iter().filter(|b| **b).count()
                 ));
                 report = Some(r);
             }
@@ -500,7 +556,7 @@ fn main() {
             verdict = "OK";
             exit_reason = "accepted";
             line(&mut out, &mut h, format!(
-                "块{} 验收组合判据 均值/P95/超限面积 三项全过 → 完成，不再扫",
+                "块{} 验收组合判据 均值/P95/超限面积/大回对账 四项全过 → 完成，不再扫",
                 blocks
             ));
             break;

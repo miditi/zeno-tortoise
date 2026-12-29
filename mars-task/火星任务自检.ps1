@@ -59,9 +59,10 @@ $ok4 = ($c0s.Count -eq $c0b.Count) -and ($c0s.Count -gt 0)
 if ($ok4) { for ($i = 0; $i -lt $c0s.Count; $i++) { if ($c0s[$i].Groups[1].Value -ne $c0b[$i].Groups[1].Value) { $ok4 = $false } } }
 Check 'G4 大回头基准=块起点S0' $ok4 "起点=$($c0s.Count) 大回头=$($c0b.Count)"
 
-# G5 三项组合判据逐项在场，不许只看均值
-$ok5 = ($L1 -match '均值=过|均值=不过') -and ($L1 -match 'P95=过|P95=不过') -and ($L1 -match '超限面积=过|超限面积=不过')
-Check 'G5 三项组合判据在场' $ok5 '均值 / P95 / 超限面积'
+# G5 四项组合判据逐项在场（3 小回头 + 1 大回头 = 4），不许只看均值
+$ok5 = ($L1 -match '均值=过|均值=不过') -and ($L1 -match 'P95=过|P95=不过') -and ($L1 -match '超限面积=过|超限面积=不过') -and ($L1 -match '对账=过|对账=不过') -and ($L1 -match '见证=[0-9a-f]{16}')
+$ok5 = $ok5 -and (($L1 -match '四项=4/4') -or ($L1 -notmatch '判定=OK'))
+Check 'G5 四项组合判据在场' $ok5 '均值 / P95 / 超限面积 / 大回对账(见证哈希)'
 
 # G6 同 seed 两次，fnv1a64 必须一样（整数确定性）
 '' | & $Exe --seed 20261229 --profile mars --ledger $Led2 > $null

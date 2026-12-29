@@ -58,9 +58,11 @@ if ($baseOk) {
 }
 Check 'G4 大回头基准=块起点S0' $baseOk "起点数=$($c0Start.Count) 大回头数=$($c0Big.Count)"
 
-# ── 5. 验收组合判据三项当场都在（缺一项即不过）
-$triple = ($L1 -match '均值=过|均值=不过') -and ($L1 -match 'P95=过|P95=不过') -and ($L1 -match '超限面积=过|超限面积=不过')
-Check 'G5 三项组合判据在场' $triple '均值 / P95 / 超限面积 逐项打判'
+# ── 5. 验收组合判据四项当场都在（3 小回头 + 1 大回头 = 4，缺一项即不过）
+$quad = ($L1 -match '均值=过|均值=不过') -and ($L1 -match 'P95=过|P95=不过') -and ($L1 -match '超限面积=过|超限面积=不过') -and ($L1 -match '对账=过|对账=不过') -and ($L1 -match '见证=[0-9a-f]{16}')
+# 同一门的第二半：完成只能由 4/4 触发，没有 4/4 就不许出现 判定=OK
+$quad = $quad -and (($L1 -match '四项=4/4') -or ($L1 -notmatch '判定=OK'))
+Check 'G5 四项组合判据在场' $quad '均值 / P95 / 超限面积 / 大回对账(见证哈希)，且完成只由4/4触发'
 
 # ── 6. 确定性：同 seed 再跑一次，fnv1a64 必须一致
 $out2 = $null
