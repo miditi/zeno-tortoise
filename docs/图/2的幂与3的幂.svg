@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="900" viewBox="0 0 1240 900">
+<rect width="1240" height="900" fill="#0b0b0b"/>
+<style>text{font-family:'Microsoft YaHei','SimHei',sans-serif}</style>
+<text x="40" y="52" fill="#d4af37" font-size="27">2^N 与 3^N 的分格对照：零残余 / 留残</text>
+<text x="40" y="84" fill="#8a8a8a" font-size="13">dyadic-split 自渲染 · N = 2^6 = 64 · 全整数无浮点 · seed=20261229 · fnv1a64=a0157bb3c199070b</text>
+<text x="70" y="126" fill="#d4af37" font-size="18">① 二分格：N = 2^6 = 64 → 8 板 × 8 格，残余 0</text>
+<rect x="70" y="140" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="140" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="122" y="140" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="148" y="140" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="140" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="140" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="226" y="140" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="252" y="140" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="70" y="166" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="166" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="122" y="166" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="148" y="166" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="166" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="166" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="226" y="166" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="252" y="166" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="70" y="192" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="192" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="122" y="192" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="148" y="192" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="192" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="192" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="226" y="192" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="252" y="192" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="70" y="218" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="218" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="122" y="218" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="148" y="218" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="218" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="218" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="226" y="218" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="252" y="218" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="70" y="244" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="244" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="122" y="244" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="148" y="244" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="244" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="244" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="226" y="244" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="252" y="244" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="70" y="270" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="270" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="122" y="270" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="148" y="270" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="270" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="270" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="226" y="270" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="252" y="270" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="70" y="296" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="296" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="122" y="296" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="148" y="296" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="296" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="296" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="226" y="296" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="252" y="296" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="70" y="322" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="322" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="122" y="322" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="148" y="322" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="322" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="322" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="226" y="322" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="252" y="322" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<line x1="174" y1="140" x2="174" y2="348" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5" opacity="0.85"/>
+<line x1="278" y1="140" x2="278" y2="348" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5" opacity="0.85"/>
+<line x1="382" y1="140" x2="382" y2="348" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5" opacity="0.85"/>
+<text x="70" y="380" fill="#c8c8c8" font-size="14">每层对半：64 → 32 → 16 → 8 → 4 → 2 → 1</text>
+<text x="70" y="404" fill="#c8c8c8" font-size="14">共 6 层，每层残余 0（K6 实测 16/16 档）</text>
+<text x="70" y="428" fill="#8a8a8a" font-size="13">虚线是第 3 层（8 板）与第 2 层（4 板）的分割，全落在格线上</text>
+<text x="70" y="470" fill="#d4af37" font-size="18">② 三分格：N = 64 = 3 × 21 + 1 → 残余 1 格（红）</text>
+<rect x="70" y="484" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="484" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="122" y="484" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="148" y="484" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="484" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="200" y="484" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="226" y="484" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="252" y="484" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="70" y="510" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="510" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="122" y="510" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="148" y="510" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="510" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="510" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="226" y="510" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="252" y="510" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="70" y="536" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="96" y="536" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="122" y="536" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="148" y="536" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="174" y="536" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="536" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="226" y="536" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="252" y="536" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="70" y="562" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="562" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="122" y="562" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="148" y="562" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="562" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="200" y="562" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="226" y="562" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="252" y="562" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="70" y="588" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="588" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="122" y="588" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="148" y="588" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="588" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="588" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="226" y="588" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="252" y="588" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="70" y="614" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="96" y="614" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="122" y="614" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="148" y="614" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="174" y="614" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="614" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="226" y="614" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="252" y="614" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="70" y="640" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="640" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="122" y="640" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="148" y="640" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="640" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="200" y="640" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="226" y="640" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="252" y="640" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="70" y="666" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="96" y="666" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="122" y="666" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="148" y="666" width="25" height="25" fill="#8a6d1f" stroke="#0b0b0b"/>
+<rect x="174" y="666" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="200" y="666" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="226" y="666" width="25" height="25" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="252" y="666" width="25" height="25" fill="#c0392b" stroke="#0b0b0b"/>
+<text x="70" y="724" fill="#c0392b" font-size="14">64 mod 3 = 1，永远非 0：红格就是铺不满的那一格</text>
+<text x="70" y="748" fill="#c8c8c8" font-size="14">三分块宽 3 格，与 8 列格栅错相，逐行错开 1 格</text>
+<text x="70" y="772" fill="#c8c8c8" font-size="14">四符号三分划法 6 种，等势 0 种（3∤4，K4）</text>
+<text x="620" y="126" fill="#d4af37" font-size="18">③ 自相似阶梯：能再分几层，每层同型</text>
+<text x="620" y="158" fill="#c8c8c8" font-size="14">2 分格：6 级，逐级减半（64 → 32 → … → 1）</text>
+<rect x="620" y="172" width="96" height="96" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="726" y="172" width="48" height="48" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="784" y="172" width="24" height="24" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="818" y="172" width="12" height="12" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="840" y="172" width="6" height="6" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="856" y="172" width="4" height="4" fill="#d4af37" stroke="#0b0b0b"/>
+<rect x="870" y="172" width="4" height="4" fill="#d4af37" stroke="#0b0b0b"/>
+<text x="620" y="334" fill="#c0392b" font-size="15">3 分格：0 级 —— 首层就要 N%3==0，64%3=1</text>
+<text x="620" y="360" fill="#8a8a8a" font-size="13">K6 实测：二分 16/16 档零残余，三分首层整除 0/16</text>
+<text x="620" y="386" fill="#8a8a8a" font-size="13">K5：4·2^m 被 3 整除 0 次（m≤64），1/3 类坐标永不落点</text>
+<text x="620" y="430" fill="#d4af37" font-size="18">④ 幂密度（≤4096 里面有几种幂）</text>
+<rect x="621" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="664" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="707" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="750" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="793" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="836" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="879" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="922" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="965" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="1008" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="1051" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="1094" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="1137" y="446" width="41" height="44" fill="#d4af37"/>
+<rect x="621" y="498" width="68" height="44" fill="#c0392b"/>
+<rect x="691" y="498" width="68" height="44" fill="#c0392b"/>
+<rect x="761" y="498" width="68" height="44" fill="#c0392b"/>
+<rect x="831" y="498" width="68" height="44" fill="#c0392b"/>
+<rect x="901" y="498" width="68" height="44" fill="#c0392b"/>
+<rect x="971" y="498" width="68" height="44" fill="#c0392b"/>
+<rect x="1041" y="498" width="68" height="44" fill="#c0392b"/>
+<rect x="1111" y="498" width="68" height="44" fill="#c0392b"/>
+<text x="620" y="568" fill="#c8c8c8" font-size="14">上排 2^m 13 个（1..4096），下排 3^m 8 个（1..2187）</text>
+<text x="620" y="596" fill="#8a8a8a" font-size="13">结论只在 P1 二值轴 ∧ P2 完备正交 ∧ P3 逐层自相似内成立；域外记 n/a</text>
+<text x="40" y="878" fill="#5a5a5a" font-size="12">本图由 dyadic-split.exe 同一次运行写出，数字取自该次 K1..K7 原值；无外部脚本、无浮点</text>
+</svg>

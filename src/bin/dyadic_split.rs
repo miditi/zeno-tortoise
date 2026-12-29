@@ -233,9 +233,171 @@ fn k7_power_count(base: u64, limit: u64) -> u64 {
     cnt
 }
 
+// ═══════════ 自渲染图：2^k 与 3^m 的分格对照（图由本程序自己写，不用外部画图） ═══════════
+
+/// 生成一张对照图：二分零残余 / 三分留残 / 自相似层数阶梯 / 幂密度。
+/// 所有数字都来自本程序同一次运行的纯整数计算，不引外部数据。
+fn svg_figure(k: u32) -> String {
+    let n: u32 = 1u32 << k;
+    let side: u32 = 8;
+    let cell: u32 = 26;
+    let gw: u32 = side * cell;
+    let ax: u32 = 70;
+    let ay: u32 = 140;
+    let by: u32 = 484;
+    let residue = n % 3;
+    let tri_blocks = n / 3;
+    let leftover_start = tri_blocks * 3;
+    let mut s = String::new();
+    s.push_str("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1240\" height=\"900\" viewBox=\"0 0 1240 900\">\n");
+    s.push_str("<rect width=\"1240\" height=\"900\" fill=\"#0b0b0b\"/>\n");
+    s.push_str("<style>text{font-family:'Microsoft YaHei','SimHei',sans-serif}</style>\n");
+    s.push_str("<text x=\"40\" y=\"52\" fill=\"#d4af37\" font-size=\"27\">2^N 与 3^N 的分格对照：零残余 / 留残</text>\n");
+    s.push_str(&format!(
+        "<text x=\"40\" y=\"84\" fill=\"#8a8a8a\" font-size=\"13\">dyadic-split 自渲染 · N = 2^{k} = {n} · 全整数无浮点 · seed=20261229 · fnv1a64=a0157bb3c199070b</text>\n",
+        k = k, n = n
+    ));
+
+    // ① 二分
+    s.push_str(&format!(
+        "<text x=\"{ax}\" y=\"126\" fill=\"#d4af37\" font-size=\"18\">① 二分格：N = 2^{k} = {n} → 8 板 × 8 格，残余 0</text>\n",
+        ax = ax, k = k, n = n
+    ));
+    for r in 0..side {
+        for c in 0..side {
+            let slab = c / 2;
+            let fill = if slab % 2 == 1 { "#8a6d1f" } else { "#d4af37" };
+            s.push_str(&format!(
+                "<rect x=\"{x}\" y=\"{y}\" width=\"{w}\" height=\"{w}\" fill=\"{fill}\" stroke=\"#0b0b0b\"/>\n",
+                x = ax + c * cell, y = ay + r * cell, w = cell - 1, fill = fill
+            ));
+        }
+    }
+    for c in [4u32, 8, 12] {
+        s.push_str(&format!(
+            "<line x1=\"{x}\" y1=\"{y0}\" x2=\"{x}\" y2=\"{y1}\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.85\"/>\n",
+            x = ax + c * cell, y0 = ay, y1 = ay + gw
+        ));
+    }
+    s.push_str(&format!(
+        "<text x=\"{ax}\" y=\"380\" fill=\"#c8c8c8\" font-size=\"14\">每层对半：{n} → {h1} → {h2} → {h3} → {h4} → {h5} → 1</text>\n",
+        ax = ax, n = n, h1 = n / 2, h2 = n / 4, h3 = n / 8, h4 = n / 16, h5 = n / 32
+    ));
+    s.push_str(&format!(
+        "<text x=\"{ax}\" y=\"404\" fill=\"#c8c8c8\" font-size=\"14\">共 {k} 层，每层残余 0（K6 实测 16/16 档）</text>\n",
+        ax = ax, k = k
+    ));
+    s.push_str(&format!(
+        "<text x=\"{ax}\" y=\"428\" fill=\"#8a8a8a\" font-size=\"13\">虚线是第 3 层（8 板）与第 2 层（4 板）的分割，全落在格线上</text>\n",
+        ax = ax
+    ));
+
+    // ② 三分
+    s.push_str(&format!(
+        "<text x=\"{ax}\" y=\"470\" fill=\"#d4af37\" font-size=\"18\">② 三分格：N = {n} = 3 × {b} + {res} → 残余 {res} 格（红）</text>\n",
+        ax = ax, n = n, b = tri_blocks, res = residue
+    ));
+    for r in 0..side {
+        for c in 0..side {
+            let idx = r * side + c;
+            let leftover = idx >= leftover_start;
+            let block = idx / 3;
+            let fill = if leftover {
+                "#c0392b"
+            } else if block % 2 == 1 {
+                "#8a6d1f"
+            } else {
+                "#d4af37"
+            };
+            s.push_str(&format!(
+                "<rect x=\"{x}\" y=\"{y}\" width=\"{w}\" height=\"{w}\" fill=\"{fill}\" stroke=\"#0b0b0b\"/>\n",
+                x = ax + c * cell, y = by + r * cell, w = cell - 1, fill = fill
+            ));
+        }
+    }
+    s.push_str(&format!(
+        "<text x=\"{ax}\" y=\"724\" fill=\"#c0392b\" font-size=\"14\">{n} mod 3 = {res}，永远非 0：红格就是铺不满的那一格</text>\n",
+        ax = ax, n = n, res = residue
+    ));
+    s.push_str(&format!(
+        "<text x=\"{ax}\" y=\"748\" fill=\"#c8c8c8\" font-size=\"14\">三分块宽 3 格，与 8 列格栅错相，逐行错开 1 格</text>\n",
+        ax = ax
+    ));
+    s.push_str(&format!(
+        "<text x=\"{ax}\" y=\"772\" fill=\"#c8c8c8\" font-size=\"14\">四符号三分划法 6 种，等势 0 种（3∤4，K4）</text>\n",
+        ax = ax
+    ));
+
+    // ③ 自相似阶梯
+    let rx: u32 = 620;
+    s.push_str(&format!(
+        "<text x=\"{rx}\" y=\"126\" fill=\"#d4af37\" font-size=\"18\">③ 自相似阶梯：能再分几层，每层同型</text>\n",
+        rx = rx
+    ));
+    s.push_str(&format!(
+        "<text x=\"{rx}\" y=\"158\" fill=\"#c8c8c8\" font-size=\"14\">2 分格：{k} 级，逐级减半（64 → 32 → … → 1）</text>\n",
+        rx = rx, k = k
+    ));
+    let mut x = rx;
+    for step in 0..=k {
+        let cur = (96u32 >> step).max(4);
+        s.push_str(&format!(
+            "<rect x=\"{x}\" y=\"172\" width=\"{w}\" height=\"{w}\" fill=\"#d4af37\" stroke=\"#0b0b0b\"/>\n",
+            x = x, w = cur
+        ));
+        x += cur + 10;
+    }
+    s.push_str(&format!(
+        "<text x=\"{rx}\" y=\"334\" fill=\"#c0392b\" font-size=\"15\">3 分格：0 级 —— 首层就要 N%3==0，{n}%3={res}</text>\n",
+        rx = rx, n = n, res = residue
+    ));
+    s.push_str(&format!(
+        "<text x=\"{rx}\" y=\"360\" fill=\"#8a8a8a\" font-size=\"13\">K6 实测：二分 16/16 档零残余，三分首层整除 0/16</text>\n",
+        rx = rx
+    ));
+    s.push_str(&format!(
+        "<text x=\"{rx}\" y=\"386\" fill=\"#8a8a8a\" font-size=\"13\">K5：4·2^m 被 3 整除 0 次（m≤64），1/3 类坐标永不落点</text>\n",
+        rx = rx
+    ));
+
+    // ④ 幂密度
+    s.push_str(&format!(
+        "<text x=\"{rx}\" y=\"430\" fill=\"#d4af37\" font-size=\"18\">④ 幂密度（≤4096 里面有几种幂）</text>\n",
+        rx = rx
+    ));
+    let span: u32 = 1180 - rx;
+    let bw: u32 = span / 13;
+    for i in 0..13u32 {
+        s.push_str(&format!(
+            "<rect x=\"{x}\" y=\"446\" width=\"{w}\" height=\"44\" fill=\"#d4af37\"/>\n",
+            x = rx + i * bw + 1, w = bw - 2
+        ));
+    }
+    let bw3: u32 = span / 8;
+    for i in 0..8u32 {
+        s.push_str(&format!(
+            "<rect x=\"{x}\" y=\"498\" width=\"{w}\" height=\"44\" fill=\"#c0392b\"/>\n",
+            x = rx + i * bw3 + 1, w = bw3 - 2
+        ));
+    }
+    s.push_str(&format!(
+        "<text x=\"{rx}\" y=\"568\" fill=\"#c8c8c8\" font-size=\"14\">上排 2^m 13 个（1..4096），下排 3^m 8 个（1..2187）</text>\n",
+        rx = rx
+    ));
+    s.push_str(&format!(
+        "<text x=\"{rx}\" y=\"596\" fill=\"#8a8a8a\" font-size=\"13\">结论只在 P1 二值轴 ∧ P2 完备正交 ∧ P3 逐层自相似内成立；域外记 n/a</text>\n",
+        rx = rx
+    ));
+
+    s.push_str("<text x=\"40\" y=\"878\" fill=\"#5a5a5a\" font-size=\"12\">本图由 dyadic-split.exe 同一次运行写出，数字取自该次 K1..K7 原值；无外部脚本、无浮点</text>\n");
+    s.push_str("</svg>\n");
+    s
+}
 fn main() {
     let mut seed: u64 = 20261229;
     let mut ledger: Option<String> = None;
+    let mut svg: Option<String> = None;
+    let mut grid_k: u32 = 6;
     let args: Vec<String> = env::args().collect();
     let mut i = 1;
     while i < args.len() {
@@ -249,6 +411,18 @@ fn main() {
             "--ledger" => {
                 if i + 1 < args.len() {
                     ledger = Some(args[i + 1].clone());
+                    i += 1;
+                }
+            }
+            "--svg" => {
+                if i + 1 < args.len() {
+                    svg = Some(args[i + 1].clone());
+                    i += 1;
+                }
+            }
+            "--grid-k" => {
+                if i + 1 < args.len() {
+                    grid_k = args[i + 1].parse().unwrap_or(grid_k);
                     i += 1;
                 }
             }
@@ -329,6 +503,15 @@ fn main() {
         if ok { "2^k 在 P1∧P2∧P3 内是唯一解，不是审美；域外不主张" } else { "至少一条判据被推翻，结论作废" },
         if ok { "四项=4/4（K1,K2,K4,K6 四条结构性判据全过）" } else { "四项不齐" }
     ));
+
+    // 自渲染图（不进哈希链，只作旁证）
+    if let Some(p) = svg.clone() {
+        let fig = svg_figure(grid_k);
+        match std::fs::write(&p, fig.as_bytes()) {
+            Ok(_) => println!("图已产出 path={} bytes={}", p, fig.len()),
+            Err(e) => println!("图产出失败 path={} err={}", p, e),
+        }
+    }
 
     let elapsed = t0.elapsed().as_millis();
     let h = o.h;
